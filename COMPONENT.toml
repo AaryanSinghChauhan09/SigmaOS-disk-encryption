@@ -1,0 +1,9 @@
+[component]
+name = "disk-encryption"
+description = "Disk encryption management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "security"
+provides = ["luks-encryption", "dm-crypt", "keyfile-management"]
+depends = []
+entrypoint = "sigmaos-disk-encryption"
