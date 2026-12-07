@@ -1,4 +1,4 @@
-use sigmaos_disk_encryption::{Cipher, DiskEncryptionManager, EncryptedVolume, Keyfile, KeySlot};
+use sigmaos_disk_encryption::{Cipher, DiskEncryptionManager, EncryptedVolume, KeySlot, Keyfile};
 use std::path::PathBuf;
 use std::process;
 
@@ -22,7 +22,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         eprintln!("Usage: {} <command> [args]", args[0]);
-        eprintln!("Commands: add-volume, remove-volume, list-volumes, add-keyfile, list-keyfiles, path");
+        eprintln!(
+            "Commands: add-volume, remove-volume, list-volumes, add-keyfile, list-keyfiles, path"
+        );
         process::exit(1);
     }
 
@@ -30,7 +32,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-volume" => {
-            if args.len() < 7 { eprintln!("Usage: {} add-volume <id> <device> <mapper> <cipher> <key-size>", args[0]); process::exit(1); }
+            if args.len() < 7 {
+                eprintln!(
+                    "Usage: {} add-volume <id> <device> <mapper> <cipher> <key-size>",
+                    args[0]
+                );
+                process::exit(1);
+            }
             let volume = EncryptedVolume {
                 id: args[2].clone(),
                 device_path: PathBuf::from(&args[3]),
@@ -46,18 +54,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Volume added");
         }
         "remove-volume" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-volume <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-volume <id>", args[0]);
+                process::exit(1);
+            }
             mgr.remove_volume(&args[2])?;
             mgr.save()?;
             println!("Volume removed");
         }
         "list-volumes" => {
             for v in mgr.volumes.values() {
-                println!("{} {} - {:?} - key-size: {} - auto-unlock: {}", v.id, v.device_path.display(), v.cipher, v.key_size, v.auto_unlock);
+                println!(
+                    "{} {} - {:?} - key-size: {} - auto-unlock: {}",
+                    v.id,
+                    v.device_path.display(),
+                    v.cipher,
+                    v.key_size,
+                    v.auto_unlock
+                );
             }
         }
         "add-keyfile" => {
-            if args.len() < 5 { eprintln!("Usage: {} add-keyfile <id> <path> <volume>", args[0]); process::exit(1); }
+            if args.len() < 5 {
+                eprintln!("Usage: {} add-keyfile <id> <path> <volume>", args[0]);
+                process::exit(1);
+            }
             mgr.add_keyfile(Keyfile {
                 id: args[2].clone(),
                 path: PathBuf::from(&args[3]),
@@ -69,7 +90,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "list-keyfiles" => {
             for k in &mgr.keyfiles {
-                println!("{} {} - volume: {} - perms: {}", k.id, k.path.display(), k.volume_id, k.permissions);
+                println!(
+                    "{} {} - volume: {} - perms: {}",
+                    k.id,
+                    k.path.display(),
+                    k.volume_id,
+                    k.permissions
+                );
             }
         }
         "path" => println!("{}", state_path().display()),

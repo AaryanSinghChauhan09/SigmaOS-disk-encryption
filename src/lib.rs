@@ -101,12 +101,18 @@ impl DiskEncryptionManager {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for v in p.volumes { volumes.insert(v.id.clone(), v); }
+                for v in p.volumes {
+                    volumes.insert(v.id.clone(), v);
+                }
                 keyfiles = p.keyfiles;
             }
         }
 
-        Ok(Self { volumes, keyfiles, state_path })
+        Ok(Self {
+            volumes,
+            keyfiles,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), EncryptionError> {
@@ -115,8 +121,13 @@ impl DiskEncryptionManager {
             volumes: Vec<&'a EncryptedVolume>,
             keyfiles: &'a [Keyfile],
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { volumes: self.volumes.values().collect(), keyfiles: &self.keyfiles };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            volumes: self.volumes.values().collect(),
+            keyfiles: &self.keyfiles,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -126,7 +137,9 @@ impl DiskEncryptionManager {
     }
 
     pub fn remove_volume(&mut self, id: &str) -> Result<(), EncryptionError> {
-        self.volumes.remove(id).ok_or_else(|| EncryptionError::VolumeNotFound(id.to_string()))?;
+        self.volumes
+            .remove(id)
+            .ok_or_else(|| EncryptionError::VolumeNotFound(id.to_string()))?;
         self.keyfiles.retain(|k| k.volume_id != id);
         Ok(())
     }
