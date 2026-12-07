@@ -1,4 +1,4 @@
-use sigmaos_disk_encryption::{Cipher, DiskEncryptionManager, EncryptedVolume, KeySlot, Keyfile};
+use sigmaos_disk_encryption::{Cipher, DiskEncryptionManager, EncryptedVolume, Keyfile};
 use std::path::PathBuf;
 use std::process;
 
