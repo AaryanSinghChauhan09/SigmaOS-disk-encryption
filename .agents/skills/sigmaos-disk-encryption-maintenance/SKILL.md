@@ -1,6 +1,6 @@
 ---
 name: sigmaos-disk-encryption-maintenance
-description: Maintain SigmaOS-disk-encryption (system): Disk encryption management
+description: "Maintain SigmaOS-disk-encryption (system): Disk encryption management"
 ---
 
 # SigmaOS-disk-encryption Maintenance & Parity Skill
