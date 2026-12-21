@@ -3,7 +3,7 @@ name = "sigmaos_disk_encryption"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: disk encryption management"
+description = "Disk encryption management"
 
 [lib]
 name = "sigmaos_disk_encryption"
