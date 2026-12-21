@@ -4,7 +4,7 @@ Disk encryption management
 
 ## Overview
 
-`SigmaOS-disk-encryption` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-disk-encryption` — Disk encryption management. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
