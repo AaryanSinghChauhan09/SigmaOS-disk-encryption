@@ -7,3 +7,6 @@ category = "security"
 provides = ["luks-encryption", "dm-crypt", "keyfile-management"]
 depends = []
 entrypoint = "sigmaos-disk-encryption"
+
+[maturity]
+status = "implemented"
