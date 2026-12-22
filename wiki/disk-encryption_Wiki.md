@@ -6,7 +6,7 @@ Disk encryption management
 
 SigmaOS-disk-encryption is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-disk-encryption`
 
 **Depends on:** (none)
 

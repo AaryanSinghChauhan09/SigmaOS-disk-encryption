@@ -8,5 +8,9 @@ provides = ["luks-encryption", "dm-crypt", "keyfile-management"]
 depends = []
 entrypoint = "sigmaos-disk-encryption"
 
+[contract]
+provides = ["sigmaos-disk-encryption"]
+depends_on = []
+
 [maturity]
 status = "implemented"
