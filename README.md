@@ -24,6 +24,6 @@ sigmaos-disk-encryption path
 
 ## See Also
 
-- [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks)
-- [SigmaOS-cryptsetup](https://github.com/AaryanSinghChauhan09/SigmaOS-systemd-cryptsetup)
-- [SigmaOS-verity](https://github.com/AaryanSinghChauhan09/SigmaOS-dm-verity)
+- [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) — LUKS disk encryption helpers for SigmaOS
+- [SigmaOS-systemd-cryptsetup](https://github.com/AaryanSinghChauhan09/SigmaOS-systemd-cryptsetup) — systemd cryptsetup
+- [SigmaOS-dm-verity](https://github.com/AaryanSinghChauhan09/SigmaOS-dm-verity) — dm-verity image management
