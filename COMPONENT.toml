@@ -1,5 +1,5 @@
 [component]
-name = "disk-encryption"
+name = "SigmaOS-disk-encryption"
 description = "Disk encryption management"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
