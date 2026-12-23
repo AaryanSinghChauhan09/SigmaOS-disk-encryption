@@ -22,6 +22,13 @@ sigmaos-disk-encryption list-keyfiles
 sigmaos-disk-encryption path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-luks](https://github.com/AaryanSinghChauhan09/SigmaOS-luks) — LUKS disk encryption helpers for SigmaOS
